@@ -1,0 +1,53 @@
+/* الرموز التصميمية: الألوان والخطوط والمسافات */
+:root {
+  --bg: #F1F2EE;
+  --surface: #E4E6E0;
+  --ink: #0F1117;
+  --muted: #4A5060;
+  --line: rgba(15, 17, 23, .18);
+  --accent: #2433E6;
+  --accent-ink: #FFFFFF;
+
+  --font: "Poppins", "Cairo", system-ui, sans-serif;
+
+  --step--1: clamp(.875rem, .84rem + .15vw, .95rem);
+  --step-0: clamp(1rem, .96rem + .2vw, 1.125rem);
+  --step-1: clamp(1.25rem, 1.1rem + .6vw, 1.6rem);
+  --step-2: clamp(1.75rem, 1.4rem + 1.4vw, 2.6rem);
+  --step-3: clamp(2.5rem, 1.8rem + 3vw, 4.5rem);
+  --step-4: clamp(2.75rem, 1.4rem + 5.6vw, 6rem);
+  --step-hero: clamp(4.25rem, 2rem + 13vw, 11rem);
+
+  --space-1: .5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: clamp(5rem, 9vw, 9rem);
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --max: 82rem;
+
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+}
+
+:root[data-theme="dark"] {
+  --bg: #0D0F14;
+  --surface: #171A22;
+  --ink: #EEF0F4;
+  --muted: #A6ADBD;
+  --line: rgba(238, 240, 244, .16);
+  --accent: #8E9BFF;
+  --accent-ink: #0D0F14;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D0F14;
+    --surface: #171A22;
+    --ink: #EEF0F4;
+    --muted: #A6ADBD;
+    --line: rgba(238, 240, 244, .16);
+    --accent: #8E9BFF;
+    --accent-ink: #0D0F14;
+  }
+}

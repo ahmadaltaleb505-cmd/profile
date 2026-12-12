@@ -1,0 +1,101 @@
+/* المكوّنات */
+.brand { font-weight: 800; font-size: var(--step-1); text-decoration: none; white-space: nowrap; }
+.nav a { text-decoration: none; font-weight: 600; padding: .5rem .25rem; }
+@media (hover: hover) { .nav a:hover { color: var(--accent); } }
+
+.theme-toggle {
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
+  background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 50%;
+  cursor: pointer; transition: transform .16s var(--ease-out), background-color .2s ease;
+}
+.theme-toggle:active { transform: scale(.94); }
+@media (hover: hover) { .theme-toggle:hover { background: var(--surface); } }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 3rem;
+  padding: .7rem 1.5rem; font-weight: 600; text-decoration: none; color: var(--ink);
+  border: 1.5px solid var(--ink); border-radius: 999px;
+  transition: transform .16s var(--ease-out), background-color .2s ease, color .2s ease;
+}
+.btn:active { transform: scale(.97); }
+.btn--solid { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: var(--ink); color: var(--bg); }
+  .btn--solid:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+}
+
+/* القسم الرئيسي */
+.hero__role { font-weight: 600; color: var(--accent); font-size: var(--step-1); }
+.hero__name { font-size: var(--step-hero); font-weight: 900; letter-spacing: -.02em; line-height: 1.08; padding-top: .12em; }
+.hero__lead { font-size: var(--step-1); max-width: 34rem; color: var(--muted); line-height: 1.7; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.hero__figure img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; background: var(--surface); }
+.hero__figure figcaption { margin-block-start: var(--space-1); font-size: var(--step--1); color: var(--muted); }
+
+.section__title { font-size: var(--step-3); font-weight: 900; }
+.section__intro { color: var(--muted); max-width: 38rem; }
+
+/* بطاقات المشاريع */
+.card__media { display: block; overflow: hidden; border-radius: 4px; background: var(--surface); }
+.card__media img { width: 100%; height: auto; transition: transform .5s var(--ease-out); }
+.card--a .card__media img { aspect-ratio: 16 / 10; object-fit: cover; }
+.card__body { display: grid; gap: .35rem; padding-block-start: var(--space-2); max-width: 34rem; }
+.card__body h3 { font-size: var(--step-1); font-weight: 800; }
+.card__body p { color: var(--muted); font-size: var(--step--1); line-height: 1.8; }
+@media (hover: hover) and (pointer: fine) { .card__media:hover img { transform: scale(1.04); } }
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+.pair .card__media img { aspect-ratio: 1; object-fit: cover; }
+.card--d .card__media img { aspect-ratio: 16 / 10; object-fit: cover; }
+
+/* مقارنة قبل وبعد */
+.compare { --pos: 50%; position: relative; overflow: hidden; border-radius: 4px; background: var(--surface); }
+.compare img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.compare__before { position: absolute; inset: 0; height: 100%; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.compare__line { position: absolute; inset-block: 0; left: var(--pos); width: 3px; margin-left: -1.5px; background: var(--accent-ink); box-shadow: 0 0 0 1px var(--accent); pointer-events: none; }
+.compare__line::after {
+  content: ""; position: absolute; top: 50%; left: 50%; width: 2.5rem; height: 2.5rem; margin: -1.25rem 0 0 -1.25rem;
+  border-radius: 50%; background: var(--accent); border: 3px solid var(--accent-ink);
+}
+.compare__tag {
+  position: absolute; top: .75rem; padding: .15rem .7rem; font-size: var(--step--1); font-weight: 700;
+  background: var(--bg); color: var(--ink); border-radius: 999px; pointer-events: none;
+}
+.compare__tag--before { left: .75rem; }
+.compare__tag--after { right: .75rem; }
+.compare__range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.compare:focus-within { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* فهرس الأعمال */
+.index { border-top: 1.5px solid var(--ink); }
+.row {
+  display: grid; grid-template-columns: 7rem 1fr auto; align-items: baseline; gap: var(--space-2) var(--space-3);
+  padding: 1.1rem 0; border-bottom: 1px solid var(--line);
+  transition: background-color .2s ease, padding .25s var(--ease-out);
+}
+.row__type { color: var(--muted); font-size: var(--step--1); }
+.row__name { font-size: var(--step-1); font-weight: 600; line-height: 1.4; }
+.row__tool, .row__link { font-size: var(--step--1); font-weight: 600; }
+.row__tool { color: var(--muted); }
+.row__link { color: var(--accent); padding: .5rem 0; }
+@media (hover: hover) and (pointer: fine) { .row:hover { background: var(--surface); padding-inline: var(--space-2); } }
+@media (max-width: 40rem) {
+  .row { grid-template-columns: 1fr auto; }
+  .row__type { grid-column: 1 / -1; }
+}
+
+/* تواصل */
+.contact__title { font-size: var(--step-4); max-width: 18ch; font-weight: 900; line-height: 1.05; letter-spacing: -.02em; }
+.contact__links { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+/* المؤشر المخصص */
+.cursor-dot, .cursor-ring, .cursor-label { position: fixed; top: 0; left: 0; z-index: 200; pointer-events: none; opacity: 0; }
+.cursor-dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--accent); }
+.cursor-ring { width: 38px; height: 38px; margin: -19px 0 0 -19px; border: 1.5px solid var(--accent); border-radius: 50%; }
+.cursor-label { transform: translate(-50%, -50%); font-size: .8rem; font-weight: 700; color: var(--accent-ink); white-space: nowrap; }
+.has-cursor, .has-cursor a, .has-cursor button { cursor: none; }
+.has-cursor .compare__range { cursor: none; }
+
+/* حالات الحركة الأولية (تُفعَّل فقط عند تحميل GSAP) */
+.anim [data-hero], .anim [data-card] { opacity: 0; }
+.anim [data-hero-frame] { clip-path: inset(100% 0 0 0); }
